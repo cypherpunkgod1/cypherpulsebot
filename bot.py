@@ -1,9 +1,11 @@
-
+import os
+import asyncio
 from telethon import TelegramClient, events
 
-API_ID = 30861384
-API_HASH = '566c2f8479eeef8a6f6b38f5449e9c1f'
+API_ID = int(os.environ.get('API_ID', 30861384))
+API_HASH = os.environ.get('API_HASH', '566c2f8479eeef8a6f6b38f5449e9c1f')
 BOT_USERNAME = 'CypherFreqbot'
+PHONE = os.environ.get('PHONE', '+2348126756705')
 
 TARGET_GROUPS = [
     '0xsociety',
@@ -12,7 +14,7 @@ TARGET_GROUPS = [
     'BinaryFNF'
 ]
 
-client = TelegramClient('cypherpulse', API_ID, API_HASH)
+client = TelegramClient('/tmp/cypherpulse', API_ID, API_HASH)
 
 @client.on(events.NewMessage(chats=BOT_USERNAME))
 async def handler(event):
@@ -26,9 +28,8 @@ async def handler(event):
             print(f"Failed to send to {group}: {e}")
 
 async def main():
-    await client.start()
+    await client.start(phone=PHONE)
     print("CypherFreqbot is running...")
     await client.run_until_disconnected()
 
-import asyncio
 asyncio.run(main())
